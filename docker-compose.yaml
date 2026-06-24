@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  # Servicio de base de datos PostgreSQL Renombrado
+  db:
+    image: postgres:15-alpine
+    container_name: djangoprojectasync_db
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - djangoprojectasync_postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - djangoprojectasync_network
+
+  # Servicio de Django Renombrado
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: djangoprojectasync_web
+    env_file:
+      - .env
+    command: >
+      sh -c "python manage.py migrate && 
+             python manage.py bootstrap && 
+             python manage.py collectstatic --noinput && 
+             gunicorn DjangoProjectAsync.asgi:application --bind 0.0.0.0:8000 --workers 4 -k uvicorn.workers.UvicornWorker --timeout 300 --access-logfile -"
+    volumes:
+      - .:/app
+      - djangoprojectasync_static_volume:/app/static
+      - djangoprojectasync_media_volume:/app/media
+    ports:
+      - "8000:8000"
+    environment:
+      DEBUG: ${DEBUG}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS}
+      DB_ENGINE: ${DB_ENGINE}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      SECRET_KEY: ${SECRET_KEY}
+      DJANGO_SUPERUSER_USERNAME: ${DJANGO_SUPERUSER_USERNAME}
+      DJANGO_SUPERUSER_EMAIL: ${DJANGO_SUPERUSER_EMAIL}
+      DJANGO_SUPERUSER_PASSWORD: ${DJANGO_SUPERUSER_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - djangoprojectasync_network
+
+volumes:
+  djangoprojectasync_postgres_data:
+  djangoprojectasync_static_volume:
+  djangoprojectasync_media_volume:
+
+networks:
+  djangoprojectasync_network:
+    driver: bridge

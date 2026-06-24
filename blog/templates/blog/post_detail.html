@@ -1,0 +1,69 @@
+{% extends "blog/base.html" %}
+{% block content %}
+
+    <article class="media content-section">
+        <img class="rounded-circle article-img" src="{{ post_actual.author.profile.image.url }}">
+      <div class="media-body">
+        <div class="article-metadata">
+          <a class="mr-2" href="{%  url 'user-posts' post_actual.author.username %}">{{ object.author }}</a>
+          <small class="text-muted">{{ post_actual.date_posted | date:"F d, Y" }}</small>
+            {%  if object.author == user %}
+                <div>
+                    <a class="btn btn-secondary btn-sm mt-1 mb-1" href="{%  url 'post-update' post_actual.id %}">Update</a>
+                    <a class="btn btn-danger btn-sm mt-1 mb-1" href="{%  url 'post-delete' post_actual.id %}">Delete</a>
+                </div>
+
+            {%  endif %}
+
+        </div>
+        <h2 class="article-title">{{ post_actual.title }}</h2>
+        <p class="article-content lead">{{ post_actual.content }}</p>
+      </div>
+    </article>
+
+     <article class="content-section pt-2">
+
+    <div class="card my-4 shadow-sm">
+    <div class="card-header bg-light">
+        <h5 class="mb-0">Last comments. Total ({{ count_comments }})</h5>
+    </div>
+
+      <ul class="list-group list-group-flush">
+
+          {% for comment in comments %}
+            <li class="list-group-item">
+
+            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+
+                <a class="text-info small font-weight-bold text-decoration-none" href="#" >{{ comment.author.username }}</a>
+
+
+                <span class="text-muted small">
+                    Date: {{ comment.date_commented|date:"m/d/Y H:i" }}
+                </span>
+            </div>
+                <div class="card-body">
+                    <p class="text-justify lead">{{ comment.text }}</p>
+
+                        {% if user == comment.author or user.is_superuser %}
+                            <form action="{% url 'comment-delete' comment.id %}" method="POST" class="d-flex justify-content-end mt-2">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        {% endif %}
+
+                </div>
+
+            </li>
+
+          {% endfor %}
+      </ul>
+      <div class="card-body">
+        <a href="{% url 'comment-add' post_actual.id %}" class="btn btn-primary">Comment</a>
+        <a href="{% url 'comment-show' post_actual.id %} " class="btn btn-success">Show Comments</a>
+      </div>
+
+
+    </article>
+
+{% endblock content %}

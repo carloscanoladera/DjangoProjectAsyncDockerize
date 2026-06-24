@@ -1,0 +1,9 @@
+{% extends "blog/base.html" %}
+{% block content %}
+
+    <!-- This specific id tag MUST match your hx-target configurations -->
+    <div id="comments-container">
+        {% include 'blog/partials/comment_list_fragment.html' %}
+    </div>
+
+{% endblock content %}

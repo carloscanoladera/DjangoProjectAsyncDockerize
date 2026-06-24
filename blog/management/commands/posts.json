@@ -1,0 +1,182 @@
+[
+  {
+    "title": "My Updated Post",
+    "content": "My first updated post!\r\n\r\nThis is exciting!",
+    "user_id": 1,
+    "comments": [
+      {
+        "text": "Awesome achievement! ",
+        "user_id": 2
+      },
+      {
+        "text": "So well deserved.! ",
+        "user_id": 2
+      }
+    ]
+  },
+  {
+    "title": "A Second Post",
+    "content": "This is a post from a different user...",
+    "user_id": 2,
+    "comments": [
+      {
+        "text": "Great to see your updates here!",
+        "user_id": 1
+      },
+      {
+        "text": "Keep sharing, looking forward to more.",
+        "user_id": 2
+      }
+    ]
+  },
+  {
+    "title": "Top 5 Programming Languages",
+    "content": "Choosing a programming language can be tough. In this post, we break down the top 5 languages to learn this year based on job demand, community support, and versatility: Python, JavaScript, Go, Rust, and TypeScript. Whether you are into web development or data science, there is something here for you.",
+    "user_id": 1,
+    "comments": [
+      {
+        "text": "This list is spot on! Thanks for the breakdown.",
+        "user_id": 2
+      },
+      {
+        "text": "Very well researched and clearly explained.",
+        "user_id": 1
+      }
+    ]
+  },
+  {
+    "title": "Sublime Text Tips and Tricks",
+    "content": "Sublime Text remains one of the fastest and most efficient code editors available. You can dramatically speed up your workflow by mastering features like Multiple Cursors (Ctrl+Click), the Command Palette (Ctrl+Shift+P), and custom Snippets. Invest some time in learning these shortcuts to write code much faster.",
+    "user_id": 1,
+    "comments": [
+      {
+        "text": "These shortcuts are going to save me so much time!",
+        "user_id": 2
+      },
+      {
+        "text": "Absolute gold for anyone using Sublime Text.",
+        "user_id": 1
+      }
+    ]
+  },
+  {
+    "title": "Best Python IDEs",
+    "content": "While code editors are lightweight, a dedicated Integrated Development Environment (IDE) can elevate your Python projects. We review the top contenders in the industry, including PyCharm for full-scale professional applications, VS Code for modular flexibility, and Jupyter Notebooks for interactive data analysis.",
+    "user_id": 1,
+    "comments": [
+      {
+        "text": "Excellent comparison, really helps beginners choose.",
+        "user_id": 2
+      },
+      {
+        "text": "Totally agree with your top choice!",
+        "user_id": 1
+      }
+    ]
+  },
+  {
+    "title": "Flask vs Django - Which Is Better?",
+    "content": "The ultimate Python web framework debate. Flask offers micro-framework minimalism, giving you complete control over your architecture and components. Django follows a 'batteries-included' philosophy, providing an ORM, authentication, and an admin panel out of the box. Your choice should depend entirely on your project scope.",
+    "user_id": 2,
+    "comments": [
+      {
+        "text": "The most unbiased breakdown of this debate I've seen.",
+        "user_id": 1
+      },
+      {
+        "text": "This cleared up so many doubts for my next project.",
+        "user_id": 2
+      }
+    ]
+  },
+  {
+    "title": "You Won't Believe These Clickbait Titles!",
+    "content": "Clickbait has completely changed the landscape of digital media and content creation. In this satirical yet analytical post, we deconstruct the psychology behind sensationalized headlines, why our brains are hardwired to click them, and how creators can strike a healthy balance between engagement and honest journalism.",
+    "user_id": 2,
+    "comments": [
+      {
+        "text": "Haha, so true! Very entertaining read.",
+        "user_id": 1
+      },
+      {
+        "text": "Love your unique perspective on this trend.",
+        "user_id": 1
+      }
+    ]
+  },
+  {
+    "title": "These Beers Will Improve Your Programming",
+    "content": "Exploring the famous 'Ballmer Peak' theory—the hypothetical cognitive sweet spot where a very specific amount of alcohol supposedly enhances coding focus and problem-solving skills. We pair a few excellent craft beers with different programming methodologies just for fun. Please write code and drink responsibly!",
+    "user_id": 2,
+    "comments": [
+      {
+        "text": "Now this is the kind of tech advice I can get behind!",
+        "user_id": 2
+      },
+      {
+        "text": "Fun post! Love the creativity here.",
+        "user_id": 2
+      }
+    ]
+  },
+  {
+    "title": "List of PyCon 2018 Talks",
+    "content": "PyCon 2018 featured some of the most influential presentations in Python history. This curated archive highlights the must-watch talks covering asynchronous programming advancements, machine learning scaling, core language optimizations, and community diversity initiatives, complete with video links and notes.",
+    "user_id": 2,
+    "comments": [
+      {
+        "text": "Incredible resource. Thanks for curating this!",
+        "user_id": 2
+      },
+      {
+        "text": "This is a goldmine for Python developers.",
+        "user_id": 2
+      }
+    ]
+  },
+  {
+    "title": "How Dogs in the Workplace Boosts Productivity",
+    "content": "Bringing pets to the office is more than just a fun trend; it has proven psychological benefits. Studies show that having dogs around reduces employee stress levels, encourages active breaks that prevent burnout, and fosters more open communication and collaboration across different engineering teams.",
+    "user_id": 1,
+    "comments": [
+      {
+        "text": "This brightened my entire day! Couldn't agree more.",
+        "user_id": 2
+      },
+      {
+        "text": "Truly inspiring work environment.",
+        "user_id": 1
+      }
+    ]
+  },
+  {
+    "title": "The Best Programming Podcasts",
+    "content": "Keep your technical skills sharp during your commute or workout routines. This list gathers the best software engineering podcasts on the air right now, focusing on deep architectural discussions, tech industry trends, career growth advice, and exclusive interviews with the creators of your favorite tools.",
+    "user_id": 1,
+    "comments": [
+      {
+        "text": "Added these to my Spotify queue immediately.",
+        "user_id": 1
+      },
+      {
+        "text": "Great curation, finding new favorites!",
+        "user_id": 1
+      }
+    ]
+  },
+  {
+    "title": "Tips for Public Speaking",
+    "content": "Speaking at a tech conference or presenting to stakeholders can be intimidating. You can build your confidence by structuring your talk around a central story, designing clean slides with minimal text, practicing your pacing with a timer, and reframing your nervous energy as excitement to engage the audience.",
+    "user_id": 2,
+    "comments": [
+      {
+        "text": "Practical advice for developers. Thanks!",
+        "user_id": 1
+      },
+      {
+        "text": "Well articulated, definitely helpful.",
+        "user_id": 1
+      }
+    ]
+  }
+]

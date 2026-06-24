@@ -1,0 +1,11 @@
+{% extends "blog/base.html" %}
+{% block content %}
+
+    <!-- This specific id tag MUST match your hx-target configurations -->
+    <div id="posts-container">
+     <h1 class="mb-3"> Posts by {{ current_user.username }} ({{ count  }})</h1>
+
+        {% include 'blog/partials/user_posts_fragment.html' %}
+    </div>
+
+{% endblock content %}
