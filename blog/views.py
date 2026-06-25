@@ -328,17 +328,31 @@ class PostCommentListView(ListView):
         return Comment.objects.filter(post=post).order_by('-date_commented')
 
 
-@non_atomic_requests
+def extract_user_data(user):
+    if user.is_authenticated:
+        return {
+            'id': user.id,
+            'is_superuser': user.is_superuser,
+            'username': user.username  # Por si quieres mostrar quién está logueado
+        }
+    return None
+
 async def post_comment_list_async_view(request,pk):
+
+    user_authenticated = await request.auser()
+    if not user_authenticated.is_authenticated:
+        return redirect('login')
+
+
     post= await aget_object_or_404(Post.objects.select_related('author', 'author__profile'), pk=pk)
     comments_queryset = Comment.objects.filter(post=post).select_related('author', 'author__profile').order_by('-date_commented')
 
-    asyncPaginator = AsyncPaginator(comments_queryset, 3)
+    asyncPaginator = AsyncPaginator(comments_queryset, 5)
 
     page_number = request.GET.get('page')
 
     if page_number is None:
-        page_number = await asyncPaginator.anum_pages()
+        page_number = 1
 
     page_obj = await asyncPaginator.apage(page_number)
 
@@ -355,13 +369,15 @@ async def post_comment_list_async_view(request,pk):
 
 
     context=  {
+        'user': user_authenticated,
         'post': post,
         'count_comments': count,
         'comments': evaluated_comments,
         'page_number': page_number,
         'page_obj': page_obj,
-        'raw_page_range': raw_page_range,
+        'custom_page_range': raw_page_range,
         'total_pages_count': total_pages
+
 
     }
 
@@ -370,7 +386,6 @@ async def post_comment_list_async_view(request,pk):
         return render(request, 'blog/partials/comment_list_fragment.html', context)
 
     return render(request, 'blog/post_comments.html', context)
-
 
 class PostCommentCreateView(LoginRequiredMixin,CreateView):
     model = Comment

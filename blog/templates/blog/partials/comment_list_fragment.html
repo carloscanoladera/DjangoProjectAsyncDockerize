@@ -1,24 +1,20 @@
-<!-- blog/partials/posts_list_fragment.html -->
-
 <article class="content-section border-box">
- <h1 class="text-center text-info"> Post</h1>
-<article class="media content-section">
-
-    <img class="rounded-circle article-img" src="{{ post.author.profile.image.url }}">
-    <div class="media-body">
-        <div class="article-metadata">
-            <a class="mr-2" href="{% url 'user-posts' post.author.username %}">{{ post.author.username }}</a>
-            <small class="text-muted">{{ post.date_posted|date:"F d, Y" }}</small>
+    <h1 class="text-center text-info">Post</h1>
+    <article class="media content-section">
+        <img class="rounded-circle article-img" src="{{ post.author.profile.image.url }}">
+        <div class="media-body">
+            <div class="article-metadata">
+                <a class="mr-2" href="{% url 'user-posts' post.author.username %}">{{ post.author.username }}</a>
+                <small class="text-muted">{{ post.date_posted|date:"F d, Y" }}</small>
+            </div>
+            <h2><a class="article-title" href="{% url 'post-detail' post.id %}">{{ post.title }}</a></h2>
+            <p class="article-content lead">{{ post.content }}</p>
         </div>
-        <h2><a class="article-title" href="{% url 'post-detail' post.id %}">{{ post.title }}</a></h2>
-        <p class="article-content lead">{{ post.content }}</p>
-    </div>
-</article>
-
+    </article>
 </article>
 
 <article class="content-section border-box">
-<h1 class="text-center text-info"> Comments</h1>
+    <h1 class="text-center text-info">Comments</h1>
     {% for comment in comments %}
     <article class="media content-section">
         <img class="rounded-circle article-img" src="{{ comment.author.profile.image.url }}">
@@ -28,51 +24,55 @@
                 <small class="text-muted">{{ comment.date_commented|date:"F d, Y" }}</small>
             </div>
 
-            <p class="article-content mt2 lead">  {{ comment.text }} </p>
+            <p class="text-justify mt-2">{{ comment.text }}</p>
 
+            <!-- 🌟 COMPROBACIÓN ROBUSTA: Verificamos autenticación antes de evaluar IDs -->
+            {% if user.is_authenticated and user.id == comment.author.id or user.is_superuser %}
+                <form action="{% url 'comment-delete' comment.id %}" method="POST" class="d-flex justify-content-end mt-2">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+            {% endif %}
         </div>
     </article>
-{% empty %}
-    <p>No posts available asynchronously.</p>
-{% endfor %}
+    {% empty %}
+        <!-- 🌟 CORREGIDO: Mensaje adecuado para cuando no hay comentarios -->
+        <p class="text-muted text-center">No comments available yet.</p>
+    {% endfor %}
 
-
-
-<!-- 🌟 FIXED ASYNC COMPLIANT PAGINATION BAR -->
-<!-- Using total_pages_count calculated in Python instead of page_obj.has_other_pages -->
-{% if total_pages_count > 1 %}
-    <div class="pagination-section my-3">
-        {% if page_obj.has_previous %}
-            <button class="btn btn-outline-info mb-4"
-                    hx-get="{% url 'blog-home' %}?page=1"
-                    hx-target="#posts-container">First</button>
-            <button class="btn btn-outline-info mb-4"
-                    hx-get="{% url 'blog-home' %}?page={{ page_obj.previous_page_number }}"
-                    hx-target="#posts-container">Previous</button>
-        {% endif %}
-
-        <!-- 🌟 FIXED: Loop using custom_page_range array passed from views.py -->
-        {% for num in custom_page_range %}
-            {% if page_obj.number == num %}
-                <!-- Current page highlight button layout -->
-                <button class="btn btn-info mb-4 text-white"
-                        hx-get="{% url 'blog-home' %}?page={{ num }}"
-                        hx-target="#posts-container">{{ num }}</button>
-            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+    <!-- 🌟 FIXED ASYNC COMPLIANT PAGINATION BAR -->
+    {% if total_pages_count > 1 %}
+        <div class="pagination-section my-3">
+            {% if page_obj.has_previous %}
+                <!-- 🌟 CORREGIDO: Se arregló el error tipográfico '#comments-containerr' -->
                 <button class="btn btn-outline-info mb-4"
-                        hx-get="{% url 'blog-home' %}?page={{ num }}"
-                        hx-target="#posts-container">{{ num }}</button>
+                        hx-get="{% url 'comment-show' post.id %}?page=1"
+                        hx-target="#comments-container">First</button>
+                <button class="btn btn-outline-info mb-4"
+                        hx-get="{% url 'comment-show' post.id %}?page={{ page_obj.previous_page_number }}"
+                        hx-target="#comments-container">Previous</button>
             {% endif %}
-        {% endfor %}
 
-        {% if page_obj.has_next %}
-            <button class="btn btn-outline-info mb-4"
-                    hx-get="{% url 'blog-home' %}?page={{ page_obj.next_page_number }}"
-                    hx-target="#posts-container">Next</button>
-            <!-- 🌟 FIXED: Last page targeting using total_pages_count -->
-            <button class="btn btn-outline-info mb-4"
-                    hx-get="{% url 'blog-home' %}?page={{ total_pages_count }}"
-                    hx-target="#posts-container">Last</button>
-        {% endif %}
-    </div>
-{% endif %}
+            {% for num in custom_page_range %}
+                {% if page_obj.number == num %}
+                    <button class="btn btn-info mb-4 text-white"
+                            hx-get="{% url 'comment-show' post.id %}?page={{ num }}"
+                            hx-target="#comments-container">{{ num }}</button>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                    <button class="btn btn-outline-info mb-4"
+                            hx-get="{% url 'comment-show' post.id %}?page={{ num }}"
+                            hx-target="#comments-container">{{ num }}</button>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <button class="btn btn-outline-info mb-4"
+                        hx-get="{% url 'comment-show' post.id %}?page={{ page_obj.next_page_number }}"
+                        hx-target="#comments-container">Next</button>
+                <button class="btn btn-outline-info mb-4"
+                        hx-get="{% url 'comment-show' post.id %}?page={{ total_pages_count }}"
+                        hx-target="#comments-container">Last</button>
+            {% endif %}
+        </div>
+    {% endif %}
+</article>
